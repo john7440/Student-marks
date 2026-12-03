@@ -1,33 +1,22 @@
-# 📘 Students – Gestion des élèves et de leurs notes
+# Student Marks
 
-Ce **projet Java** permet de gérer une **liste d'élèves avec leurs notes**, en assurant la **saisie sécurisée, l'affichage formaté, et le tri dynamique par prénom**. Il est conçu pour être simple, interactif et extensible.
+Application console Java pour saisir les notes des élèves et afficher leur moyenne. Les données sont conservées en mémoire le temps de l’exécution.
 
-### 📄 Fonctionnalités
-- **Ajout d'élèves** avec prénom et nom (capitalisation automatique)
-- **Saisie des notes avec validation** (entre 0 et 20)
-- **Détection des doublons** : affiche les notes si l'élève existe déjà
-- Calcul de la **moyenne, du minimum et du maximum** des notes
-- **Tri des élèves par prénom** (ordre croissant ou décroissant)
-- **Affichage formaté** des informations
+## Fonctionnalités
 
-### 🚀Pour lancer le programme:
-1. Compiler le projet avec:
+- Ajouter un élève par prénom et nom. Si le même nom complet est déjà enregistré, le programme affiche ses notes au lieu de créer un doublon.
+- Saisir une ou plusieurs notes entières de 0 à 20, séparées par des espaces.
+- Afficher les notes et la moyenne de chaque élève, puis trier la liste par prénom dans l’ordre choisi.
 
-        javac fr/ex/array/Students.java
-        javac fr/ex/array/Notes.java
+[Students](src/fr/ex/array/Students.java) contient le menu et la saisie. [Notes](src/fr/ex/array/Notes.java) fournit les méthodes de calcul. Le menu utilise la moyenne ; les méthodes de minimum et de maximum ne sont pas affichées.
 
-2. Puis éxécuter avec:
+## Lancer le programme
 
-        java fr.ex.array.Students
+Depuis la racine du dépôt, avec un JDK :
 
-### ✍️ Exemple d'utilisation
+```bash
+javac -encoding UTF-8 -d out src/fr/ex/array/Students.java src/fr/ex/array/Notes.java
+java -cp out fr.ex.array.Students
+```
 
-        Enter the first name and last name of the student:
-        jean dupont
-        Enter the marks (space separated) for Jean Dupont:
-        12 15 18
-        Student "Jean Dupont" added successfully.
-        
-        Do you want to add another student? (y or n)?
-        y
-        ...
+Saisissez par exemple `Jean Dupont`, puis `12 15 18`. Pour terminer la saisie, répondez `n`, puis choisissez `1` ou `2` pour trier.
